@@ -20,11 +20,11 @@ public class BankAccount
   //Default Constructor ()
   public BankAccount(){
       //this refers to current object
-      this.balance = 1738.0;
+      this.balance = 0.0;
       this.accountHolder = "Unamed";
       this.transactions = 2;
     }
-  public BankAccount(String nme, int trans, double bal){
+  public BankAccount(String nme, double bal, int trans){
        if( bal >= MIN_BAL){
       this.balance = bal;
     }
@@ -43,7 +43,28 @@ public class BankAccount
       }
       return false ;
   }
+  // interest adder( mutator method)
+  public void appInterest(double annualRate, int months){
+      double monthlyRate = annualRate / 100.00 / 12.0;
+      for( int m = 1; m <= months; m++){
+          balance+= balance * monthlyRate;
+      }
   }
+  public double balanceTest(){
+      double currentBal = this.balance;
+      return currentBal;
+    }
+    
+    public String toString(){
+      
+      return  "Account: " + this.accountHolder + " | Balance: $" + 
+      String.format("%.2f", balance) + " | transaction: " + 
+      this.transactions;
+    }
+  }
+  
+  
+  
   
   
 

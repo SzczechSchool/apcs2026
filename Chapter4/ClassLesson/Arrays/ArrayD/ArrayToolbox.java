@@ -58,4 +58,36 @@ public static int binarySearch(int[] arr, int target){
     
     return -1;
 }
+// Selection sort runs in 0(n^2)
+// at most it performs are n-1 swaps
+public static void selectionSort(int[] arr){
+    
+    for (int i = 0; i < arr.length - 1; i++){
+        int min = arr[i];
+        
+        for ( int w = i + 1; w < arr.length; w++){
+            if ( arr[w] < min){
+                
+                min = arr[w];
+                arr[w] = arr[i];
+            }
+        }
+        
+        arr[i] = min;
+    }
 }
+// Best case: 0(n) - linear time
+// worst case : Quadratic time 0(n^2)
+public static void insertionSort(int[] arr){
+    for (int i = 1; i < arr.length; i++){
+        int key = arr[i];
+        int j = i -1;
+        while( j>= 0 && arr[j] > key){
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        arr[j+1] = key;
+        }
+    }
+}
+
